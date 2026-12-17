@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>WebXR Quest 3 – 1:70 Hand Tracking Locomotion</title>
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Sabit sürümlü CDN Import Map (GitHub Pages alt dizinleriyle uyumlu) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="xr-canvas"></canvas>
+
+  <!-- Üst Kontrol Paneli -->
+  <header class="ui-bar">
+    <div class="brand">
+      <h1>WebXR 1:70</h1>
+      <span class="subtitle">Hand Tracking Locomotion</span>
+    </div>
+    <div class="controls">
+      <button id="btn-enter-vr" class="btn primary">Enter VR</button>
+      <button id="btn-start-cam" class="btn">Start Camera</button>
+      <button id="btn-stop-cam" class="btn" disabled>Stop Camera</button>
+      <button id="btn-reset-pos" class="btn">Reset Position</button>
+    </div>
+  </header>
+
+  <!-- Hata / Uyarı Bildirimi -->
+  <div id="status-banner" class="banner hidden" role="alert"></div>
+
+  <!-- Debug Paneli -->
+  <aside id="debug-panel" class="panel">
+    <h2>Sistem Durumu</h2>
+    <dl>
+      <dt>XR Oturum</dt>
+      <dd id="dbg-xr">Masaüstü (Aktif Değil)</dd>
+
+      <dt>El Takibi</dt>
+      <dd id="dbg-hand-status">Beklemede</dd>
+
+      <dt>Aktif El</dt>
+      <dd id="dbg-active-hand">-</dd>
+
+      <dt>Aktif Pinch</dt>
+      <dd id="dbg-gesture">STOP</dd>
+
+      <dt>İleri Hız</dt>
+      <dd id="dbg-walk-speed">0.000 m/s</dd>
+
+      <dt>Rotasyon Hızı</dt>
+      <dd id="dbg-turn-speed">0.00 rad/s</dd>
+
+      <dt>Ölçek Oranı</dt>
+      <dd id="dbg-scale">1:70 (Göz: 0.0229 m)</dd>
+
+      <dt>FPS</dt>
+      <dd id="dbg-fps">0</dd>
+    </dl>
+
+    <div class="gesture-legend">
+      <div><strong>Başparmak + İşaret:</strong> İleri Yürü</div>
+      <div><strong>Başparmak + Serçe:</strong> Sağa Dön</div>
+      <div><strong>Başparmak + Yüzük:</strong> Sola Dön</div>
+      <div><strong>Bırak:</strong> Dur</div>
+      <div class="muted">Masaüstü klavye: W/Ok İleri, A/D Dönüş</div>
+    </div>
+  </aside>
+
+  <!-- Masaüstü Webcam Önizleme ve Landmark Canvas -->
+  <div id="webcam-container" class="webcam-box hidden">
+    <video id="webcam-video" autoplay playsinline muted></video>
+    <canvas id="webcam-overlay"></canvas>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
